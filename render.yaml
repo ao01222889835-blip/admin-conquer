@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: admin-conquer-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_PATH
+        value: /tmp/app.sqlite
+      - key: USER_JWT_SECRET
+        generateValue: true
+      - key: ADMIN_JWT_SECRET
+        generateValue: true
+      # To override the initial default admin password (20262027), add
+      # ADMIN_PASSWORD_HASH (or ADMIN_PASSWORD) in Render Dashboard -> Environment.

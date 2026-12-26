@@ -1,0 +1,22 @@
+{
+  "name": "admin-conquer-backend",
+  "version": "1.0.0",
+  "description": "Backend API with separate normal user registration/auth (auto FREE accounts) and password-only Admin Conquer authentication.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "admin:hash-password": "node src/scripts/hashAdminPassword.js",
+    "admin:set-password": "node src/scripts/setAdminPassword.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0"
+  }
+}
